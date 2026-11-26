@@ -1,8 +1,10 @@
 # Claude Code 中文一键安装器 · 怎么用
 
-> 1.0.0 · 2026-09-23 · 未发布。推广素材（七件套：先看我.html / 海报 / 官网快捷方式 / 二维码）由主线后面统一加进包里。
+> 最后核查：2026-11-26。下载地址正常，安装包里的脚本和这个仓库一致。这次没有重新装一遍，安装、第一次登录、保留你原有设置这几步，以你实际跑的结果为准；遇到问题请提 Issue。
 
-**装完能干嘛**：桌面多出两个图标。双击「打开 Claude Code」就能跟 AI 编程助手说话；双击「CC Switch 切换 key」一键换 key / 换中转地址。
+> 当前发布包 v1.0.1；2026-11-26 核对包内脚本与仓库一致。下文操作步骤尚待本轮真机验。
+
+**预期安装结果**：创建「打开 Claude Code」和「CC Switch 切换 key」两个桌面入口。Claude Code 还需要登录或配置连接；CC Switch 用于切换供应商连接设置。
 
 ## 三步用法
 
@@ -18,7 +20,7 @@
 
 > 第一次打开 Claude Code 会让你登录 Claude 账号，或者在 CC Switch 里填中转站的 key。
 
-## 装了什么、装在哪（不要管理员密码，不改系统）
+## 预期安装位置（用户级安装，会修改 PATH 和启动入口）
 
 | 东西 | 什么时候装 | Windows 装到 | Mac 装到 |
 |---|---|---|---|
@@ -30,15 +32,15 @@
 
 Windows 桌面「打开 Claude Code」是个只含英文字符的快捷方式：`powershell.exe -File "%LOCALAPPDATA%\Programs\lingji-claude\open-claude.ps1"`；中文提示、进入「Claude工作区」、运行 claude 都写在这个 UTF-8 带 BOM 的启动脚本里（2026-09-24 修：英文版 Windows 上 .lnk 里的中文会变成 `???`，快捷方式打不开）。旧版装出的坏图标，重新双击安装器会自动换新。
 
-已经装过的会自动跳过，重复双击不会重复装。安装日志：Windows `%LOCALAPPDATA%\ClaudeCode中文安装器.log`，Mac `~/Library/Logs/ClaudeCode中文安装器.log`。
+检测到已有 CLI 时会跳过，不保证升级；重复运行、失败恢复和两实例并发待真机验。安装日志：Windows `%LOCALAPPDATA%\ClaudeCode中文安装器.log`，Mac `~/Library/Logs/ClaudeCode中文安装器.log`。
 
 ## 下载走哪里（不内置任何翻墙/代理）
 - Node.js：先国内镜像 `npmmirror.com/mirrors/node`，失败再官方 `nodejs.org/dist`
 - Claude Code：先国内 npm 镜像 `registry.npmmirror.com`，失败再官方脚本 `claude.ai/install.sh` / `install.ps1`
 - CC Switch：原作者 GitHub Release（国内偶尔打不开 → 提示稍后重试或手动下载；`config.json` 里 `cc_switch.extra_download_base` 留给将来我们自己的 OSS 备份）
 
-## 给我们自己看：配置位 `installer-files/config.json`
-- `api.base_url` / `api.api_key`：**现在为空**。将来灵极 API 上线，打包前填好，两项都不为空时安装器才会写入用户的 `~/.claude/settings.json`（`env.ANTHROPIC_BASE_URL` + `env.ANTHROPIC_AUTH_TOKEN`，写前自动备份，key 不在屏幕上显示）
+## 维护者说明：配置位 `installer-files/config.json`
+- `api.base_url` / `api.api_key`：**现在为空**。此预填分支当前停用，不建议自行填入密钥；历史逻辑在两项都不为空时会写入用户的 `~/.claude/settings.json`（`env.ANTHROPIC_BASE_URL` + `env.ANTHROPIC_AUTH_TOKEN`，写前备份）。Mac 旧分支会把密钥置于进程参数，本轮未启用；用本站 API 请按根 README 的国内站一键接入指路，并先选好是否由 CC Switch 管理连接
 - `node.fallback_version` / `cc_switch.fallback_version`：查不到最新版时用的保底版本（2026-09-23 核实：Node v24.21.0 LTS、CC Switch v3.20.4）
 
 ## 测试开关（普通用户用不到）
