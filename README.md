@@ -1,6 +1,6 @@
 # Claude Code 中文一键安装器（Happy AI）
 
-> 最后核查：2026-11-26。下载地址正常，安装包里的脚本和这个仓库一致。这次没有重新装一遍，安装、第一次登录、保留你原有设置这几步，以你实际跑的结果为准；遇到问题请提 Issue。
+> 最后核查：2026-11-26。在 GitHub 提供的干净云电脑上真装了一遍，Windows 和 macOS（苹果芯片）都通过：装得上、桌面图标正常、命令能启动、再装一次会跳过。没有测登录，也没有在国内网络下测；遇到问题请提 Issue。[测试记录](https://github.com/wutuobangai/claude-code-cn-installer/actions/workflows/installer-test.yml)
 
 > Claude Code 中文安装包免费下载，先看[安装说明](https://wutuobangai.top/claude-code-installer.html)；需要 AI 接入看[国内站](https://wutuobangai.com)，需要开通会员找[阿浩](https://wutuobangai.top)。
 

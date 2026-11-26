@@ -1,6 +1,6 @@
 # Claude Code 中文一键安装器 · 怎么用
 
-> 最后核查：2026-11-26。下载地址正常，安装包里的脚本和这个仓库一致。这次没有重新装一遍，安装、第一次登录、保留你原有设置这几步，以你实际跑的结果为准；遇到问题请提 Issue。
+> 最后核查：2026-11-26。在 GitHub 提供的干净云电脑上真装了一遍，Windows 和 macOS（苹果芯片）都通过：装得上、桌面图标正常、命令能启动、再装一次会跳过。没有测登录，也没有在国内网络下测；遇到问题请提 Issue。[测试记录](https://github.com/wutuobangai/claude-code-cn-installer/actions/workflows/installer-test.yml)
 
 > 当前发布包 v1.0.1；2026-11-26 核对包内脚本与仓库一致。下文操作步骤尚待本轮真机验。
 
@@ -47,4 +47,4 @@ Windows 桌面「打开 Claude Code」是个只含英文字符的快捷方式：
 - Mac：`./双击安装.command --dry-run [--pretend-fresh] [--no-pause]`
 - Windows：`双击安装.bat -DryRun [-PretendFresh] [-NoPause]`
 - `--dry-run` 只打印步骤 + 探测下载地址能不能通，不下载、不装、不改任何文件
-- 云端真机测试草稿：`tests/github-actions-installer-test.yml`（未推送）
+- 云端真机测试：`.github/workflows/installer-test.yml`（手动触发；2026-11-26 Windows、macOS 均通过）
